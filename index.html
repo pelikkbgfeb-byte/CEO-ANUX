@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANUXSTORE | Premium Topup</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="sidebar-menu" class="sidebar">
+    <div class="sidebar-header">
+        <div class="logo">ANUX<span>MENU</span></div>
+        <div class="close-menu" onclick="toggleMenu()">×</div>
+    </div>
+    <ul class="menu-list">
+        <li><a href="#" onclick="kembaliDariSidebar()">🏠 Beranda</a></li> 
+        <li><a href="https://wa.me/628xxxxxxxx" target="_blank">💬 Hubungi Admin</a></li>
+        <li><a href="#" onclick="alert('Sabar Dek, Lagi Maintenance! 🗿')">🔍 Cek Status</a></li>
+    </ul>
+</div>
+<div id="sidebar-overlay" onclick="toggleMenu()" style="display: none;"></div>
+
+<div class="container">
+    <div class="nav-header">
+        <div class="logo-box">
+            <div class="logo">ANUX<span>STORE</span></div>
+        </div>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <div id="home-page">
+<div class="box-pengumuman">
+    <marquee scrollamount="5">
+        🔥 PROMO TOP UP TERMURAH SE-INDONESIA! PROSES INSTANT 1-3 MENIT ✅ | ANUXSTORE PREMIUM TOPUP 🚀
+    </marquee>
+</div>
+
+<div class="slider-wrapper">
+    <video autoplay muted loop playsinline class="banner-video">
+        <source src="a.mp4" type="video/mp4">
+        Browser lu gak support video cukk.
+    </video>
+</div>
+
+        <p class="label">PILIH GAME</p>
+        <div class="grid-game" id="grid-game-container"></div>
+
+<div class="footer-box">
+    <p>© 2026 <span>ANUXSTORE</span> • Premium Topup</p>
+    <p style="font-size: 10px !important; opacity: 0.6;">All Rights Reserved</p>
+</div>
+
+    </div> <div id="detail-page" style="display: none; padding-bottom: 50px;">
+        <button onclick="kembaliKeHome()" class="btn-back-premium">‹ Kembali</button>
+
+        <div class="game-info-wrapper" style="margin-top: 20px; display: flex; align-items: center; gap: 15px;">
+            <img src="" id="logo-game-pilih" style="width: 70px; border-radius: 15px; border: 2px solid #3b82f6;">
+            <div>
+                <h2 id="title-game" style="color: white; margin: 0;"></h2>
+                <p style="color: #94a3b8; font-size: 12px; margin: 0;">Top Up Instant</p>
+            </div>
+        </div>
+
+        <div class="section-card" style="margin-top: 25px;">
+            <p class="label">1. MASUKKAN ID</p>
+            <div style="display: flex; gap: 10px;">
+                <input type="number" id="userid" placeholder="ID User" style="width: 100%; padding: 12px; border-radius: 10px; background: #1e293b; border: 1px solid #334155; color: white;">
+                <input type="number" id="zoneid" placeholder="Zone" style="width: 80px; padding: 12px; border-radius: 10px; background: #1e293b; border: 1px solid #334155; color: white; display: none;">
+            </div>
+        </div>
+
+        <div class="section-card">
+            <p class="label">2. PILIH NOMINAL</p>
+            <div class="tab-container-voca"></div>
+            <div id="container-nominal" class="grid-nominal"></div>
+        </div>
+
+        <div class="section-card">
+            <p class="label">3. PILIH PEMBAYARAN</p>
+            <div class="payment-card" onclick="pilihPayment(this)" style="background: #1e293b; padding: 15px; border-radius: 15px; margin-bottom: 10px; border: 1px solid #334155; display: flex; justify-content: space-between; align-items: center;">
+                <p style="margin:0; color: white; font-weight: bold;">DANA</p>
+                <span class="pay-price" style="color: #3b82f6; font-weight: bold;">Rp 0</span>
+            </div>
+            <div class="payment-card" onclick="pilihPayment(this)" style="background: #1e293b; padding: 15px; border-radius: 15px; margin-bottom: 10px; border: 1px solid #334155; display: flex; justify-content: space-between; align-items: center;">
+                <p style="margin:0; color: white; font-weight: bold;">QRIS</p>
+                <span class="pay-price" style="color: #3b82f6; font-weight: bold;">Rp 0</span>
+            </div>
+            
+            <button class="btn-beli" onclick="prosesBeli()" style="width: 100%; padding: 15px; border-radius: 15px; background: #3b82f6; color: white; border: none; font-weight: bold; margin-top: 15px;">BELI SEKARANG</button>
+        </div>
+    </div> </div> <div id="notif-overlay">
+    <div class="notif-box">
+        <div class="check-icon"></div>
+        <h3></h3>
+        <div id="rekap-pesanan" style="margin: 15px 0;"></div>
+        <button onclick="tutupNotif()" class="btn-beli">KEMBALI</button>
+    </div>
+</div>
+
+<div id="payment-step-page" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 400px; z-index: 20000; background: #1e293b; padding: 25px; border-radius: 24px; border: 1px solid #3b82f6;">
+    <button onclick="tutupHalamanBayar()" class="btn-back-premium" style="background: none; border: none; color: #94a3b8; margin-bottom: 20px; cursor: pointer;">‹ Ganti Metode</button>
+    <div style="text-align: center;">
+        <h3 style="color: #3b82f6;">PROSES PEMBAYARAN</h3>
+        <p id="pay-name" style="color: #94a3b8; font-size: 14px;"></p>
+        
+        <div id="payment-instruction-box" style="margin: 20px 0;"></div>
+
+        <button class="btn-beli" onclick="konfirmasiPembayaran()">KONFIRMASI BAYAR</button>
+    </div>
+</div>
+
+
+<div id="payment-step-page-bg" onclick="tutupHalamanBayar()" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 15000;"></div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
+<script src="app.js"></script>
+
+</body>
+</html>

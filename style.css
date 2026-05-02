@@ -1,0 +1,354 @@
+/* =========================================
+   ANUXSTORE PREMIUM - FULL STYLE (FIXED)
+   ========================================= */
+
+body { 
+    background: #0f172a; color: #fff; font-family: 'Segoe UI', sans-serif; 
+    margin: 0; display: flex; justify-content: center; overflow-x: hidden; 
+}
+
+.container { width: 100%; max-width: 450px; padding: 20px; box-sizing: border-box; position: relative; margin: 0 auto; }
+
+/* NAVBAR & LOGO GACOR */
+.nav-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.logo-box { background: rgba(30, 41, 59, 0.6); border: 1px solid rgba(59, 130, 246, 0.4); padding: 8px 15px; border-radius: 12px; }
+.logo { font-size: 20px; font-weight: 900; color: #3b82f6; }
+.logo span { color: #fff; }
+
+.menu-toggle { display: flex; flex-direction: column; gap: 5px; cursor: pointer; }
+.menu-toggle span { display: block; width: 25px; height: 3px; background: #3b82f6; border-radius: 5px; box-shadow: 0 0 10px rgba(59, 130, 246, 0.8); }
+
+/* BANNER SLIDER OTOMATIS */
+.slider-wrapper {
+    display: block; width: 100%; height: 160px; border-radius: 20px; overflow: hidden; 
+    position: relative; margin: 20px 0; box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
+    border: 1px solid rgba(59, 130, 246, 0.4);
+}
+.slider { display: flex; width: 300%; height: 100%; animation: geserBanner 12s infinite cubic-bezier(0.45, 0, 0.55, 1); }
+.slide { width: 33.333%; height: 100%; background-size: cover; background-position: center; }
+@keyframes geserBanner { 0%, 25% { transform: translateX(0); } 33%, 58% { transform: translateX(-33.33%); } 66%, 91% { transform: translateX(-66.66%); } 100% { transform: translateX(0); } }
+
+/* GRID GAME SIMETRIS */
+#grid-game-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+.game-card { background: #1e293b; border-radius: 16px; padding: 10px; text-align: center; border: 1px solid #334155; cursor: pointer; transition: 0.3s; }
+.game-card:active { transform: scale(0.9) rotate(-2deg); }
+.game-img { width: 100%; aspect-ratio: 1/1; overflow: hidden; border-radius: 12px; margin-bottom: 8px; }
+.game-img img { width: 100%; height: 100%; object-fit: cover; }
+.game-card p { font-size: 11px; margin: 0; font-weight: 700; }
+
+/* INPUT & TABS */
+input#userid, input#zoneid { background: rgba(15, 23, 42, 0.7); border: 1px solid #334155; color: #fff; padding: 12px; border-radius: 10px; width: 100%; box-sizing: border-box; margin-bottom: 10px; outline: none; }
+.tab-container-voca { display: inline-flex; gap: 8px; background: rgba(15, 23, 42, 0.5); padding: 6px; border-radius: 12px; border: 1px solid #334155; margin-bottom: 20px; }
+.tab-item { min-width: 80px; text-align: center; padding: 8px 15px; font-size: 11px; font-weight: 800; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+.tab-item.active { background: linear-gradient(135deg, #3b82f6, #1d4ed8); color: #fff; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.5); }
+
+/* NOMINAL DIAMOND MEWAH */
+.grid-nominal { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 5px; }
+.nominal-card { background: #1e293b; border: 1px solid #334155; border-radius: 15px; padding: 10px; min-height: 110px; position: relative; overflow: hidden; transition: 0.3s; }
+.nominal-card.active { border-color: #3b82f6; background: rgba(59, 130, 246, 0.15); transform: scale(1.05); box-shadow: 0 0 20px rgba(59, 130, 246, 0.4); }
+.nominal-curve { position: absolute; bottom: 8px; right: 8px; width: 35px; height: 35px; opacity: 0.6; z-index: 1; }
+.nominal-price { position: absolute; bottom: 10px; left: 10px; background: rgba(30, 41, 59, 0.9); padding: 4px 8px; border-radius: 6px; z-index: 2; font-size: 11px; font-weight: bold; }
+
+/* PAYMENT MODAL (KEPOID STYLE) */
+#payment-step-page-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(10, 15, 28, 0.9); backdrop-filter: blur(8px); z-index: 9998; display: none; }
+#payment-step-page { 
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+    width: 90%; max-width: 400px; background: #1e293b; padding: 25px; border-radius: 24px; border: 1px solid #3b82f6; z-index: 9999; display: none; 
+}
+/* --- TARUH DI PALING BAWAH FILE STYLE.CSS --- */
+
+#notif-overlay {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background: rgba(10, 15, 28, 0.95) !important;
+    backdrop-filter: blur(10px) !important;
+    z-index: 999999 !important; /* Paksa paling depan */
+    display: none; 
+    justify-content: center;
+    align-items: center;
+}
+
+#notif-overlay.aktif {
+    display: flex !important;
+}
+
+.notif-box {
+    background: #1e293b !important;
+    padding: 30px !important;
+    border-radius: 24px !important;
+    border: 2px solid #3b82f6 !important;
+    width: 85% !important;
+    max-width: 350px !important;
+    text-align: center !important;
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.5) !important;
+}
+
+/* SIDEBAR & BUTTONS */
+.sidebar { position: fixed; top: 0; right: -280px; width: 280px; height: 100vh; background: #1e293b; z-index: 10005; transition: 0.4s; }
+.sidebar.active { right: 0; }
+.btn-beli { width: 100%; padding: 16px; background: #3b82f6; border: none; border-radius: 12px; color: #fff; font-weight: 800; cursor: pointer; margin-top: 15px; box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4); }
+
+/* UTILS */
+.btn-back-premium { background: rgba(59, 130, 246, 0.2); border: 1.5px solid #3b82f6; color: #3b82f6; font-weight: 800; padding: 8px 18px; border-radius: 12px; cursor: pointer; }
+/* --- BOX PEMBAYARAN & DETAIL SIMETRIS --- */
+
+/* 1. Container Utama Box */
+.detail-payment-box {
+    background: rgba(30, 41, 59, 0.5) !important; /* Warna gelap transparan */
+    border: 1px solid rgba(59, 130, 246, 0.3) !important; /* Garis biru tipis */
+    border-radius: 16px !important;
+    padding: 15px !important;
+    margin: 15px 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important; /* Jarak antar baris */
+}
+
+/* 2. Baris Detail (Kiri: Judul, Kanan: Isi) */
+.detail-item {
+    display: flex !important;
+    justify-content: space-between !important; /* Biar tulisan kiri & kanan mepet */
+    align-items: center !important;
+    width: 100% !important;
+}
+
+/* 3. Style Tulisan Biar Gak Kaku */
+.detail-item span:first-child {
+    color: #94a3b8 !important; /* Warna abu-abu buat judul (ID, Game, dll) */
+    font-size: 13px !important;
+}
+
+.detail-item span:last-child {
+    color: #fff !important; /* Warna putih buat isinya */
+    font-weight: 700 !important;
+    text-align: right !important;
+    font-size: 13px !important;
+}
+
+/* 4. Garis Pembatas Halus di Dalem Box */
+.line-separator {
+    height: 1px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    width: 100% !important;
+    margin: 5px 0 !important;
+}
+/* --- BOX DETAIL PESANAN SIMETRIS & ELIT --- */
+
+.detail-list-item {
+    background: #1e293b !important; /* Warna box gelap mewah */
+    border: 1px solid #334155 !important; /* Garis biar gak burik */
+    border-radius: 12px !important;
+    padding: 12px 15px !important;
+    margin-bottom: 8px !important; /* Jarak antar kotak detail */
+    display: flex !important;
+    justify-content: space-between !important; /* Tulisan kiri & kanan sejajar */
+    align-items: center !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Tulisan Putih Bersih & Gak Burik */
+.detail-list-item span {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #ffffff !important; /* Putih solid */
+    text-shadow: 0px 1px 2px rgba(0,0,0,0.5) !important;
+}
+
+/* Judul Detail (sebelah kiri) */
+.detail-list-item .label-text {
+    color: #94a3b8 !important; /* Abu-abu dikit biar isinya lebih menonjol */
+    font-weight: 500 !important;
+}/* =========================================
+   BOX PREMIUM - BANNER, JUDUL, & LAYOUT
+   ========================================= */
+
+/* 1. Box Slider Banner (Yang Berjalan) */
+.slider-wrapper {
+    background: #1e293b !important;
+    border: 2px solid #334155 !important;
+    border-radius: 20px !important;
+    padding: 10px !important; /* Biar ada jarak antara box sama gambarnya */
+    margin-bottom: 25px !important;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3) !important;
+    overflow: hidden;
+}
+
+/* 2. Box Tulisan "Pilih Game" (Biar Gak Kaku) */
+.title-pilih-game {
+    background: linear-gradient(90deg, #1e293b, #334155) !important;
+    border-left: 5px solid #3b82f6 !important; /* Kasih hiasan biru di kiri */
+    padding: 12px 20px !important;
+    border-radius: 12px !important;
+    margin: 20px 0 !important;
+    display: inline-block !important; /* Biar kotak ngikutin panjang tulisan */
+    width: 100% !important;
+    box-sizing: border-box;
+}
+
+.title-pilih-game h2 {
+    margin: 0 !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* 3. Box Layout Game (Grid Container) */
+#grid-game-container {
+    background: rgba(30, 41, 59, 0.4) !important; /* Box transparan tipis */
+    border: 1px solid rgba(59, 130, 246, 0.2) !important;
+    border-radius: 24px !important;
+    padding: 15px !important;
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important; /* Tetap 3 kolom */
+    gap: 12px !important;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.2) !important;
+}
+
+/* --- BOX RUNNING TEXT (PENGUMUMAN) --- */
+
+.box-pengumuman {
+    background: #1e293b !important; /* Warna box gelap mewah */
+    border: 1px solid #3b82f6 !important; /* Garis biru biar gak kaku */
+    border-radius: 10px !important;
+    margin: 15px 0 !important;
+    padding: 8px 15px !important;
+    display: flex !important;
+    align-items: center !important;
+    overflow: hidden !important; /* Biar tulisan yg jalan gak keluar box */
+    position: relative !important;
+    box-shadow: inset 0 0 10px rgba(59, 130, 246, 0.2) !important;
+}
+
+/* Icon Mic/Toa di depan tulisan jalan */
+.box-pengumuman::before {
+    content: "📢";
+    margin-right: 10px;
+    font-size: 14px;
+    z-index: 2;
+    background: #1e293b; /* Biar nutupin tulisan pas lewat */
+    padding-right: 5px;
+}
+
+/* Style Tulisan Jalannya */
+.box-pengumuman marquee {
+    color: #ffffff !important; /* Putih tajam */
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+/* --- ANIMASI KLIK PAYMENT (ANTI KAKU) --- */
+
+/* 1. Efek Dasar Transition */
+.payment-card {
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55) !important;
+    cursor: pointer;
+}
+
+/* 2. Efek Pas Ditekan (Menciut) */
+.payment-card:active {
+    transform: scale(0.9) !important;
+}
+
+/* 3. Efek Pas Terpilih (Meledak Dikit & Glowing) */
+.payment-card.active {
+    border-color: #3b82f6 !important;
+    background: rgba(59, 130, 246, 0.15) !important;
+    transform: scale(1.05) !important; /* Meledak dikit */
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5) !important;
+    animation: bounceSedikit 0.4s ease !important;
+}
+
+/* Keyframes buat efek getar kenyal */
+@keyframes bounceSedikit {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1.05); }
+}
+
+/* 4. Tambahin Animasi Muncul Modal biar gak kaget */
+#payment-step-page {
+    animation: modalMasuk 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes modalMasuk {
+    from { opacity: 0; transform: translate(-50%, -30%); }
+    to { opacity: 1; transform: translate(-50%, -50%); }
+}
+/* --- BOX FOOTER / COPYRIGHT SIMETRIS --- */
+
+.footer-box {
+    background: #1e293b !important; /* Senada sama box game lu */
+    border: 1px solid #334155 !important;
+    border-radius: 20px !important;
+    padding: 20px !important;
+    margin-top: 30px !important; /* Jarak dari layout game */
+    margin-bottom: 20px !important;
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 10px !important;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.2) !important;
+}
+
+/* Tulisan Putih Bersih Gak Burik */
+.footer-box p {
+    margin: 0 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    color: #94a3b8 !important; /* Abu-abu elit buat copyright */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer-box span {
+    color: #3b82f6 !important; /* Nama toko lu kasih warna biru glowing */
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+}
+/* --- CSS BANNER VIDEO GACOR --- */
+.banner-video {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important; /* Biar video gak gepeng */
+    border-radius: 15px !important;
+}
+
+.slider-wrapper {
+    height: 180px !important; /* Lu atur sendiri tingginya biar pas */
+    overflow: hidden !important;
+    background: #000 !important;
+}
+/* --- LABEL SEGERA HADIR ELIT --- */
+.game-card.soon {
+    position: relative !important;
+    opacity: 0.7 !important; /* Bikin agak redup biar ketahuan belum buka */
+    filter: grayscale(0.5); /* Kasih efek abu-abu dikit biar beda */
+}
+
+.game-card.soon::after {
+    content: "SOON"; /* Lu bisa ganti jadi "SEGERA" */
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) rotate(-15deg) !important;
+    background: #ef4444 !important; /* Warna merah tegas */
+    color: white !important;
+    padding: 2px 10px !important;
+    font-size: 10px !important;
+    font-weight: 900 !important;
+    border-radius: 5px !important;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.5) !important;
+    z-index: 10 !important;
+}
+
+/* Biar gak bisa diklik kalo belum ada gamenya */
+.game-card.soon {
+    pointer-events: none !important;
+}
